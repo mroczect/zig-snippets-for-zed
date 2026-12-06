@@ -1,0 +1,2267 @@
+{
+	"Zig: Import Standard Library": {
+		"prefix": "impstd",
+		"body": ["const std = @import(\"std\");$0"],
+		"description": "Import std"
+	},
+	"Zig: Import Module": {
+		"prefix": "imp",
+		"body": ["const ${1:module_name} = @import(\"${2:module_path}\");$0"],
+		"description": "Import another Zig module"
+	},
+	"Zig: Import Builtin": {
+		"prefix": "impbuiltin",
+		"body": ["const builtin = @import(\"builtin\");$0"],
+		"description": "Import compiler-provided target and build information"
+	},
+	"Zig: Main Function": {
+		"prefix": "main",
+		"body": [
+			"const std = @import(\"std\");",
+			"",
+			"pub fn main(init: std.process.Init) !void {",
+			"    $0",
+			"}"
+		],
+		"description": "Preferred Zig master entry point with std.process.Init, Io and allocators"
+	},
+	"Zig: Main with Process Init": {
+		"prefix": "maini",
+		"body": [
+			"const std = @import(\"std\");",
+			"",
+			"pub fn main(init: std.process.Init) !void {",
+			"    $0",
+			"}"
+		],
+		"description": "Zig master entry point with process context, I/O and allocators"
+	},
+	"Zig: Main with Minimal Init": {
+		"prefix": "mainmin",
+		"body": [
+			"const std = @import(\"std\");",
+			"",
+			"pub fn main(init: std.process.Init.Minimal) void {",
+			"    $0",
+			"}"
+		],
+		"description": "Minimal process entry point when only environment and arguments are needed"
+	},
+	"Zig: Main with Std Import": {
+		"prefix": "mainstd",
+		"body": [
+			"const std = @import(\"std\");",
+			"",
+			"pub fn main() void {",
+			"    $0",
+			"}"
+		],
+		"description": "Create a basic Zig executable with std imported"
+	},
+	"Zig: Main Init with Std Import": {
+		"prefix": "mainfull",
+		"body": [
+			"const std = @import(\"std\");",
+			"",
+			"pub fn main(init: std.process.Init) !void {",
+			"    $0",
+			"}"
+		],
+		"description": "Create a Zig master executable with std and process Init"
+	},
+	"Zig: Inferred Constant": {
+		"prefix": "cval",
+		"body": ["const ${1:name} = ${2:value};$0"],
+		"description": "Declare const and let Zig infer the type"
+	},
+	"Zig: Inferred Mutable Variable": {
+		"prefix": "vval",
+		"body": ["var ${1:name} = ${2:value};$0"],
+		"description": "Declare var and let Zig infer the type"
+	},
+	"Zig: Typed Constant": {
+		"prefix": "ctype",
+		"body": ["const ${1:name}: ${2:Type} = ${3:value};$0"],
+		"description": "Declare a const with an explicit type"
+	},
+	"Zig: Typed Mutable Variable": {
+		"prefix": "vtype",
+		"body": ["var ${1:name}: ${2:Type} = ${3:value};$0"],
+		"description": "Declare a var with an explicit type"
+	},
+	"Zig: Uninitialized Variable": {
+		"prefix": "vundef",
+		"body": ["var ${1:name}: ${2:Type} = undefined;$0"],
+		"description": "Declare storage that will be initialized before it is read"
+	},
+	"Zig: Public Constant": {
+		"prefix": "pubconst",
+		"body": ["pub const ${1:name} = ${2:value};$0"],
+		"description": "Declare a public constant with inferred type"
+	},
+	"Zig: Public Typed Constant": {
+		"prefix": "pubctype",
+		"body": ["pub const ${1:name}: ${2:Type} = ${3:value};$0"],
+		"description": "Declare a public constant with explicit type"
+	},
+	"Zig: Public Variable": {
+		"prefix": "pubvar",
+		"body": ["pub var ${1:name} = ${2:value};$0"],
+		"description": "Declare a public mutable variable"
+	},
+	"Zig: Namespace": {
+		"prefix": "namespace",
+		"body": ["pub const ${1:Name} = struct {", "    $0", "};"],
+		"description": "Create a namespace using a struct declaration"
+	},
+	"Zig: Function": {
+		"prefix": "fn",
+		"body": ["fn ${1:name}(${2:params}) ${3:return_type} {", "    $0", "}"],
+		"description": "Declare a function"
+	},
+	"Zig: Public Function": {
+		"prefix": "pubfn",
+		"body": ["pub fn ${1:name}(${2:params}) ${3:return_type} {", "    $0", "}"],
+		"description": "Declare a public function"
+	},
+	"Zig: Function Returning Error Union": {
+		"prefix": "fnerr",
+		"body": ["fn ${1:name}(${2:params}) !${3:return_type} {", "    $0", "}"],
+		"description": "Declare a function that can return an inferred error"
+	},
+	"Zig: Public Function Returning Error Union": {
+		"prefix": "pubfnerr",
+		"body": [
+			"pub fn ${1:name}(${2:params}) !${3:return_type} {",
+			"    $0",
+			"}"
+		],
+		"description": "Declare a public fallible function"
+	},
+	"Zig: Inline Function": {
+		"prefix": "inlinefn",
+		"body": [
+			"inline fn ${1:name}(${2:params}) ${3:return_type} {",
+			"    $0",
+			"}"
+		],
+		"description": "Declare an inline function; use only when compile-time evaluation or forced inlining is intended"
+	},
+	"Zig: Generic Function": {
+		"prefix": "fn_gen",
+		"body": [
+			"fn ${1:name}(comptime T: type, ${2:params}) ${3:return_type} {",
+			"    $0",
+			"}"
+		],
+		"description": "Declare a function generic over a compile-time type parameter"
+	},
+	"Zig: Generic Function Error Union": {
+		"prefix": "fngenerr",
+		"body": [
+			"fn ${1:name}(comptime T: type, ${2:params}) !${3:return_type} {",
+			"    $0",
+			"}"
+		],
+		"description": "Declare a generic fallible function"
+	},
+	"Zig: Export Function C ABI": {
+		"prefix": "expfn",
+		"body": [
+			"export fn ${1:name}(${2:params}) ${3:return_type} {",
+			"    $0",
+			"}"
+		],
+		"description": "Export a function with the C ABI"
+	},
+	"Zig: Extern C Function": {
+		"prefix": "extfn",
+		"body": ["extern \"c\" fn ${1:name}(${2:params}) ${3:return_type};$0"],
+		"description": "Declare an external C function"
+	},
+	"Zig: Function Type": {
+		"prefix": "fntype",
+		"body": ["*const fn (${1:params}) ${2:return_type}$0"],
+		"description": "Function pointer type"
+	},
+	"Zig: Return": {
+		"prefix": "ret",
+		"body": ["return ${1:value};$0"],
+		"description": "Return a value"
+	},
+	"Zig: Return Void": {
+		"prefix": "retvoid",
+		"body": ["return;$0"],
+		"description": "Return from a void function"
+	},
+	"Zig: Struct": {
+		"prefix": "struct",
+		"body": [
+			"const ${1:Name} = struct {",
+			"    ${2:field}: ${3:Type},",
+			"    $0",
+			"};"
+		],
+		"description": "Declare a struct with an initial field"
+	},
+	"Zig: Public Struct": {
+		"prefix": "pubstruct",
+		"body": ["pub const ${1:Name} = struct {", "    $0", "};"],
+		"description": "Declare a public struct"
+	},
+	"Zig: Struct Literal": {
+		"prefix": "structinit",
+		"body": ["${1:Name}{", "    .${2:field} = ${3:value},", "    $0", "};"],
+		"description": "Initialize a named struct value"
+	},
+	"Zig: Anonymous Struct Literal": {
+		"prefix": "anonstruct",
+		"body": [".{", "    .${1:field} = ${2:value},", "    $0", "}"],
+		"description": "Create an anonymous struct literal"
+	},
+	"Zig: Tuple": {
+		"prefix": "tuple",
+		"body": [".{ ${1:first}, ${2:second} }$0"],
+		"description": "Create a tuple value"
+	},
+	"Zig: Packed Struct": {
+		"prefix": "packedstruct",
+		"body": ["const ${1:Name} = packed struct {", "    $0", "};"],
+		"description": "Declare a packed struct for explicit bit-level layout"
+	},
+	"Zig: Extern Struct": {
+		"prefix": "externstruct",
+		"body": ["const ${1:Name} = extern struct {", "    $0", "};"],
+		"description": "Declare an extern struct with C-compatible layout"
+	},
+	"Zig: Enum": {
+		"prefix": "enum",
+		"body": [
+			"const ${1:Name} = enum {",
+			"    ${2:first},",
+			"    ${3:second},",
+			"    $0",
+			"};"
+		],
+		"description": "Declare an enum with inferred tag type"
+	},
+	"Zig: Enum with Backing Type": {
+		"prefix": "enumtag",
+		"body": [
+			"const ${1:Name} = enum(${2:u8}) {",
+			"    ${3:first},",
+			"    ${4:second},",
+			"    $0",
+			"};"
+		],
+		"description": "Declare an enum with an explicit integer tag type"
+	},
+	"Zig: Tagged Union": {
+		"prefix": "union",
+		"body": [
+			"const ${1:Name} = union(enum) {",
+			"    ${2:integer}: ${3:i64},",
+			"    ${4:text}: []const u8,",
+			"    $0",
+			"};"
+		],
+		"description": "Declare a tagged union"
+	},
+	"Zig: Tagged Union with Explicit Tag": {
+		"prefix": "uniontag",
+		"body": [
+			"const ${1:Name} = union(${2:Tag}) {",
+			"    ${3:field}: ${4:Type},",
+			"    $0",
+			"};"
+		],
+		"description": "Declare a tagged union using a separately declared enum tag"
+	},
+	"Zig: Untagged Union": {
+		"prefix": "unionraw",
+		"body": [
+			"const ${1:Name} = union {",
+			"    ${2:integer}: ${3:i64},",
+			"    ${4:float}: f64,",
+			"    $0",
+			"};"
+		],
+		"description": "Declare an untagged union; the active field is managed by the program"
+	},
+	"Zig: Opaque Type": {
+		"prefix": "opaque",
+		"body": ["const ${1:Name} = opaque {}; $0"],
+		"description": "Declare an opaque type"
+	},
+	"Zig: Error Set": {
+		"prefix": "errorset",
+		"body": [
+			"const ${1:Name} = error {",
+			"    ${2:InvalidInput},",
+			"    ${3:OutOfMemory},",
+			"    $0",
+			"};"
+		],
+		"description": "Declare a named error set"
+	},
+	"Zig: Error Return": {
+		"prefix": "returnerr",
+		"body": ["return error.${1:Name};$0"],
+		"description": "Return a named error value"
+	},
+	"Zig: If": {
+		"prefix": "if",
+		"body": ["if (${1:condition}) {", "    $0", "}"],
+		"description": "If statement"
+	},
+	"Zig: If Else": {
+		"prefix": "ifelse",
+		"body": [
+			"if (${1:condition}) {",
+			"    ${2:// true branch}",
+			"} else {",
+			"    $0",
+			"}"
+		],
+		"description": "If-else statement"
+	},
+	"Zig: If Else If": {
+		"prefix": "elseif",
+		"body": [
+			"if (${1:first_condition}) {",
+			"    ${2:// first branch}",
+			"} else if (${3:second_condition}) {",
+			"    ${4:// second branch}",
+			"} else {",
+			"    $0",
+			"}"
+		],
+		"description": "If / else-if / else chain"
+	},
+	"Zig: If Optional Capture": {
+		"prefix": "ifopt",
+		"body": ["if (${1:optional_value}) |${2:value}| {", "    $0", "}"],
+		"description": "Unwrap an optional value in an if expression"
+	},
+	"Zig: If Error Union Capture": {
+		"prefix": "iferr",
+		"body": [
+			"if (${1:fallible_expression}) |${2:value}| {",
+			"    ${3:// success}",
+			"} else |${4:err}| {",
+			"    $0",
+			"}"
+		],
+		"description": "Handle success and error branches of an error union"
+	},
+	"Zig: If Optional Pointer Capture": {
+		"prefix": "ifoptptr",
+		"body": ["if (${1:optional_value}) |*${2:value}| {", "    $0", "}"],
+		"description": "Capture a pointer to a value inside an optional"
+	},
+	"Zig: Switch": {
+		"prefix": "switch",
+		"body": [
+			"switch (${1:value}) {",
+			"    .${2:case} => ${3:expression},",
+			"    else => $0,",
+			"}"
+		],
+		"description": "Switch expression with a case and fallback"
+	},
+	"Zig: Switch Multiple Cases": {
+		"prefix": "switchmany",
+		"body": [
+			"switch (${1:value}) {",
+			"    .${2:first}, .${3:second} => {",
+			"        $0",
+			"    },",
+			"    else => {},",
+			"}"
+		],
+		"description": "Switch with multiple matching prongs"
+	},
+	"Zig: For Loop": {
+		"prefix": "for",
+		"body": ["for (${1:items}) |${2:item}| {", "    $0", "}"],
+		"description": "Iterate over a slice or array"
+	},
+	"Zig: For Loop with Index": {
+		"prefix": "forindex",
+		"body": ["for (${1:items}, 0..) |${2:item}, ${3:index}| {", "    $0", "}"],
+		"description": "Iterate over items and their indices"
+	},
+	"Zig: For Loop over Two Slices": {
+		"prefix": "fortwo",
+		"body": [
+			"for (${1:left}, ${2:right}) |${3:left_item}, ${4:right_item}| {",
+			"    $0",
+			"}"
+		],
+		"description": "Iterate over two slices in parallel"
+	},
+	"Zig: Inline For": {
+		"prefix": "inlinefor",
+		"body": ["inline for (${1:items}) |${2:item}| {", "    $0", "}"],
+		"description": "Compile-time unrolled for loop"
+	},
+	"Zig: While Loop": {
+		"prefix": "while",
+		"body": ["while (${1:condition}) {", "    $0", "}"],
+		"description": "While loop"
+	},
+	"Zig: While with Continue Expression": {
+		"prefix": "whilecont",
+		"body": ["while (${1:condition}) : (${2:increment}) {", "    $0", "}"],
+		"description": "While loop with a continue expression"
+	},
+	"Zig: While Optional Capture": {
+		"prefix": "whileopt",
+		"body": ["while (${1:optional_value}) |${2:value}| {", "    $0", "}"],
+		"description": "Iterate while an optional expression is non-null"
+	},
+	"Zig: While Error Union Capture": {
+		"prefix": "whileerr",
+		"body": [
+			"while (${1:fallible_expression}) |${2:value}| {",
+			"    ${3:// success}",
+			"} else |${4:err}| {",
+			"    $0",
+			"}"
+		],
+		"description": "Iterate over an error-union sequence"
+	},
+	"Zig: Break": {
+		"prefix": "break",
+		"body": ["break;$0"],
+		"description": "Break out of a loop"
+	},
+	"Zig: Continue": {
+		"prefix": "continue",
+		"body": ["continue;$0"],
+		"description": "Continue to the next loop iteration"
+	},
+	"Zig: Labeled Break": {
+		"prefix": "breaklabel",
+		"body": ["break :${1:label} ${2:value};$0"],
+		"description": "Break from a labeled block with a value"
+	},
+	"Zig: Labeled Continue": {
+		"prefix": "continuelabel",
+		"body": ["continue :${1:label} ${2:value};$0"],
+		"description": "Continue a labeled loop"
+	},
+	"Zig: Labeled Block Expression": {
+		"prefix": "block",
+		"body": [
+			"${1:result}: {",
+			"    ${2:// statements}",
+			"    break :${1:result} ${3:value};",
+			"}"
+		],
+		"description": "Create a labeled block expression that yields a value"
+	},
+	"Zig: Try": {
+		"prefix": "try",
+		"body": ["try ${1:expression};$0"],
+		"description": "Propagate an error from a fallible expression"
+	},
+	"Zig: Catch": {
+		"prefix": "catch",
+		"body": ["${1:expression} catch |${2:err}| {", "    $0", "}"],
+		"description": "Handle an error from an error union"
+	},
+	"Zig: Catch Default": {
+		"prefix": "catchdefault",
+		"body": ["${1:expression} catch ${2:default_value}$0"],
+		"description": "Provide a fallback value when an expression errors"
+	},
+	"Zig: Orelse": {
+		"prefix": "orelse",
+		"body": ["${1:optional_value} orelse ${2:default_value}$0"],
+		"description": "Provide a fallback value for null"
+	},
+	"Zig: Orelse Return": {
+		"prefix": "orelseret",
+		"body": ["${1:optional_value} orelse return ${2:error_or_value};$0"],
+		"description": "Return when an optional value is null"
+	},
+	"Zig: Defer": {
+		"prefix": "defer",
+		"body": ["defer {", "    $0", "}"],
+		"description": "Run cleanup code when the current scope exits"
+	},
+	"Zig: Defer Expression": {
+		"prefix": "deferexpr",
+		"body": ["defer ${1:expression};$0"],
+		"description": "Defer a single cleanup expression"
+	},
+	"Zig: Errdefer": {
+		"prefix": "errdefer",
+		"body": ["errdefer {", "    $0", "}"],
+		"description": "Run cleanup only when the current function exits with an error"
+	},
+	"Zig: Errdefer Expression": {
+		"prefix": "errdeferexpr",
+		"body": ["errdefer ${1:cleanup_expression};$0"],
+		"description": "Defer one cleanup expression on error"
+	},
+	"Zig: Unreachable": {
+		"prefix": "unreach",
+		"body": ["unreachable;$0"],
+		"description": "Mark a code path that must never be reached"
+	},
+	"Zig: Panic": {
+		"prefix": "panic",
+		"body": ["@panic(\"${1:message}\");$0"],
+		"description": "Trigger the configured panic handler"
+	},
+	"Zig: Comptime Block": {
+		"prefix": "comptime",
+		"body": ["comptime {", "    $0", "}"],
+		"description": "Force a block to execute at compile time"
+	},
+	"Zig: Comptime Variable": {
+		"prefix": "comptimevar",
+		"body": ["comptime var ${1:name} = ${2:value};$0"],
+		"description": "Declare a compile-time mutable variable"
+	},
+	"Zig: Comptime Constant": {
+		"prefix": "comptimeconst",
+		"body": ["comptime const ${1:name} = ${2:value};$0"],
+		"description": "Declare a compile-time constant"
+	},
+	"Zig: Comptime Type Parameter": {
+		"prefix": "comptimetype",
+		"body": ["comptime ${1:Name}: type$0"],
+		"description": "Create a compile-time type parameter"
+	},
+	"Zig: Type Alias": {
+		"prefix": "typealias",
+		"body": ["const ${1:Name} = ${2:Type};$0"],
+		"description": "Create a type alias"
+	},
+	"Zig: Array with Explicit Type": {
+		"prefix": "array",
+		"body": ["const ${1:name}: [${2:length}]${3:u8} = .{ ${4:values} };$0"],
+		"description": "Declare a fixed-size array with an explicit length and element type"
+	},
+	"Zig: Mutable Array": {
+		"prefix": "arraymut",
+		"body": ["var ${1:name}: [${2:length}]${3:u8} = .{ ${4:values} };$0"],
+		"description": "Declare a mutable fixed-size array"
+	},
+	"Zig: Inferred Array Length": {
+		"prefix": "arrayinfer",
+		"body": ["const ${1:name} = [_]${2:u8}{ ${3:values} };$0"],
+		"description": "Let Zig infer the array length from its initializer"
+	},
+	"Zig: Repeated Array Value": {
+		"prefix": "arraysplat",
+		"body": ["const ${1:name}: [${2:length}]${3:u8} = @splat(${4:value});$0"],
+		"description": "Initialize every array element with the same value"
+	},
+	"Zig: Array Copy": {
+		"prefix": "arraycopy",
+		"body": ["var ${1:copy} = ${2:original};$0"],
+		"description": "Copy a fixed-size array by value into a new mutable array"
+	},
+	"Zig: Immutable Slice from Array": {
+		"prefix": "slice",
+		"body": [
+			"const ${1:view}: []const ${2:u8} = ${3:array}[${4:start}..${5:end}];$0"
+		],
+		"description": "Create an immutable slice over part of an array"
+	},
+	"Zig: Mutable Slice from Mutable Array": {
+		"prefix": "slicemut",
+		"body": [
+			"const ${1:view}: []${2:u8} = ${3:array}[${4:start}..${5:end}];$0"
+		],
+		"description": "Create a mutable slice from a mutable source array"
+	},
+	"Zig: Full Immutable Slice": {
+		"prefix": "sliceall",
+		"body": ["const ${1:view}: []const ${2:u8} = ${3:array}[0..];$0"],
+		"description": "Create an immutable slice over an entire array"
+	},
+	"Zig: Full Mutable Slice": {
+		"prefix": "sliceallmut",
+		"body": ["const ${1:view}: []${2:u8} = ${3:array}[0..];$0"],
+		"description": "Create a mutable slice over an entire mutable array"
+	},
+	"Zig: Slice to End": {
+		"prefix": "sliceto",
+		"body": ["${1:array}[${2:start}..]$0"],
+		"description": "Take a slice from an index through the end"
+	},
+	"Zig: Slice Length": {
+		"prefix": "slicelen",
+		"body": ["${1:slice}.len$0"],
+		"description": "Get the runtime length of a slice"
+	},
+	"Zig: Array Length": {
+		"prefix": "arraylen",
+		"body": ["${1:array}.len$0"],
+		"description": "Get the compile-time-known length of an array"
+	},
+	"Zig: Single Pointer Type": {
+		"prefix": "ptr",
+		"body": ["*${1:T}$0"],
+		"description": "Single-item pointer type"
+	},
+	"Zig: Const Pointer Type": {
+		"prefix": "constptr",
+		"body": ["*const ${1:T}$0"],
+		"description": "Pointer to immutable data"
+	},
+	"Zig: Many-Item Pointer Type": {
+		"prefix": "manyptr",
+		"body": ["[*]${1:T}$0"],
+		"description": "Many-item pointer type"
+	},
+	"Zig: Sentinel Pointer Type": {
+		"prefix": "sentptr",
+		"body": ["[*:0]const ${1:u8}$0"],
+		"description": "Sentinel-terminated many-item pointer type"
+	},
+	"Zig: Slice Type": {
+		"prefix": "slicetype",
+		"body": ["[]${1:T}$0"],
+		"description": "Mutable slice type"
+	},
+	"Zig: Const Slice Type": {
+		"prefix": "constslice",
+		"body": ["[]const ${1:T}$0"],
+		"description": "Immutable slice type"
+	},
+	"Zig: Optional Type": {
+		"prefix": "opt",
+		"body": ["?${1:T}$0"],
+		"description": "Optional type"
+	},
+	"Zig: Error Union Type": {
+		"prefix": "errorunion",
+		"body": ["!${1:T}$0"],
+		"description": "Inferred error union type"
+	},
+	"Zig: Array Type": {
+		"prefix": "arraytype",
+		"body": ["[${1:length}]${2:T}$0"],
+		"description": "Fixed-size array type"
+	},
+	"Zig: Sentinel Array Type": {
+		"prefix": "sentarray",
+		"body": ["[${1:length}:${2:0}]${3:u8}$0"],
+		"description": "Sentinel-terminated array type"
+	},
+	"Zig: String Slice": {
+		"prefix": "str",
+		"body": ["const ${1:text}: []const u8 = \"${2:text}\";$0"],
+		"description": "Declare UTF-8 text as an immutable byte slice"
+	},
+	"Zig: Sentinel String": {
+		"prefix": "strsent",
+		"body": ["const ${1:text}: [:0]const u8 = \"${2:text}\";$0"],
+		"description": "Declare a null-terminated UTF-8 string slice"
+	},
+	"Zig: Byte String Literal": {
+		"prefix": "strbytes",
+		"body": ["const ${1:bytes} = \"${2:text}\";$0"],
+		"description": "Store a string literal using inferred sentinel-terminated array pointer type"
+	},
+	"Zig: String Equality": {
+		"prefix": "streql",
+		"body": ["std.mem.eql(u8, ${1:left}, ${2:right})$0"],
+		"description": "Compare two byte slices for equality"
+	},
+	"Zig: String Starts With": {
+		"prefix": "strstarts",
+		"body": ["std.mem.startsWith(u8, ${1:text}, \"${2:prefix}\")$0"],
+		"description": "Check whether a byte slice starts with a prefix"
+	},
+	"Zig: String Ends With": {
+		"prefix": "strends",
+		"body": ["std.mem.endsWith(u8, ${1:text}, \"${2:suffix}\")$0"],
+		"description": "Check whether a byte slice ends with a suffix"
+	},
+	"Zig: String Index Of": {
+		"prefix": "strindex",
+		"body": ["std.mem.find(u8, ${1:text}, \"${2:needle}\")$0"],
+		"description": "Find the first occurrence using the current std.mem.find API"
+	},
+	"Zig: String Split Scalar": {
+		"prefix": "strsplit",
+		"body": ["std.mem.splitScalar(u8, ${1:text}, ${2:delimiter})$0"],
+		"description": "Split a byte slice on one delimiter byte"
+	},
+	"Zig: String Trim": {
+		"prefix": "strtrim",
+		"body": ["std.mem.trim(u8, ${1:text}, \" \\t\\r\\n\")$0"],
+		"description": "Trim leading and trailing ASCII whitespace bytes"
+	},
+	"Zig: String to UTF-8 Code Point Count": {
+		"prefix": "utf8count",
+		"body": ["try std.unicode.utf8CountCodepoints(${1:text})$0"],
+		"description": "Count UTF-8 code points; this is not the same as byte length"
+	},
+	"Zig: Print Any Value": {
+		"prefix": "p",
+		"body": ["std.debug.print(\"{any}\\n\", .{${1:value}});$0"],
+		"description": "Print a value using {any}; adds newline automatically (stderr)"
+	},
+	"Zig: Print String": {
+		"prefix": "ps",
+		"body": ["std.debug.print(\"{s}\\n\", .{${1:text}});$0"],
+		"description": "Print a byte slice as text using {s}; adds newline automatically (stderr)"
+	},
+	"Zig: Print Number": {
+		"prefix": "pn",
+		"body": ["std.debug.print(\"{d}\\n\", .{${1:value}});$0"],
+		"description": "Print an integer or float using {d}; adds newline automatically (stderr)"
+	},
+	"Zig: Print Hexadecimal": {
+		"prefix": "ph",
+		"body": ["std.debug.print(\"{x}\\n\", .{${1:value}});$0"],
+		"description": "Print lowercase hexadecimal using {x}; adds newline automatically (stderr)"
+	},
+	"Zig: Print Binary": {
+		"prefix": "pbin",
+		"body": ["std.debug.print(\"{b}\\n\", .{${1:value}});$0"],
+		"description": "Print binary using {b}; adds newline automatically (stderr)"
+	},
+	"Zig: Print Float": {
+		"prefix": "pfloat",
+		"body": ["std.debug.print(\"{d}\\n\", .{${1:value}});$0"],
+		"description": "Print a floating-point value using {d}; adds newline automatically (stderr)"
+	},
+	"Zig: Print Literal Line": {
+		"prefix": "pline",
+		"body": ["std.debug.print(\"${1:message}\\n\", .{});$0"],
+		"description": "Print fixed text; newline and empty argument tuple are included (stderr)"
+	},
+	"Zig: Print Formatted Line": {
+		"prefix": "pf",
+		"body": ["std.debug.print(\"${1:format}\\n\", .{${2:args}});$0"],
+		"description": "Print a custom format string; newline and tuple wrapper are included (stderr)"
+	},
+	"Zig: Print Alias": {
+		"prefix": "printalias",
+		"body": ["const print = std.debug.print;$0"],
+		"description": "Create a short local alias for std.debug.print"
+	},
+	"Zig: Println Helper": {
+		"prefix": "printlnfn",
+		"body": [
+			"fn println(comptime fmt: []const u8, args: anytype) void {",
+			"    std.debug.print(fmt ++ \"\\n\", args);",
+			"}",
+			"$0"
+		],
+		"description": "Create a helper that appends newline to a compile-time-known format string; writes debug output to stderr"
+	},
+	"Zig: Println Helper Call": {
+		"prefix": "println",
+		"body": ["println(\"${1:format}\", .{${2:args}});$0"],
+		"description": "Call the helper inserted by printlnfn; the helper adds the newline"
+	},
+	"Zig: Stdout Write Line": {
+		"prefix": "out",
+		"body": [
+			"try std.Io.File.stdout().writeStreamingAll(init.io, \"${1:text}\\n\");$0"
+		],
+		"description": "Write raw text to stdout using Zig master std.Io; requires main(init: std.process.Init)"
+	},
+	"Zig: Stdout Write Bytes": {
+		"prefix": "outbytes",
+		"body": [
+			"try std.Io.File.stdout().writeStreamingAll(init.io, ${1:bytes});$0"
+		],
+		"description": "Write a byte slice to stdout using Zig master std.Io"
+	},
+	"Zig: Stderr Write Line": {
+		"prefix": "errout",
+		"body": [
+			"try std.Io.File.stderr().writeStreamingAll(init.io, \"${1:text}\\n\");$0"
+		],
+		"description": "Write raw text to stderr using Zig master std.Io"
+	},
+	"Zig: Log Info": {
+		"prefix": "loginfo",
+		"body": ["std.log.info(\"${1:message}: {}\", .{${2:value}});$0"],
+		"description": "Write an info-level log entry"
+	},
+	"Zig: Log Warning": {
+		"prefix": "logwarn",
+		"body": ["std.log.warn(\"${1:message}: {}\", .{${2:value}});$0"],
+		"description": "Write a warning-level log entry"
+	},
+	"Zig: Log Error": {
+		"prefix": "logerr",
+		"body": ["std.log.err(\"${1:message}: {}\", .{${2:value}});$0"],
+		"description": "Write an error-level log entry"
+	},
+	"Zig: Log Debug": {
+		"prefix": "logdebug",
+		"body": ["std.log.debug(\"${1:message}: {}\", .{${2:value}});$0"],
+		"description": "Write a debug-level log entry"
+	},
+	"Zig: Assert": {
+		"prefix": "assert",
+		"body": ["std.debug.assert(${1:condition});$0"],
+		"description": "Assert a condition during debugging and safety-enabled builds"
+	},
+	"Zig: Runtime Safety": {
+		"prefix": "setsafety",
+		"body": ["@setRuntimeSafety(${1:true});$0"],
+		"description": "Set runtime safety for the current scope; verify availability and guidance on your exact master commit"
+	},
+	"Zig: @as": {
+		"prefix": "as",
+		"body": ["@as(${1:Type}, ${2:value})$0"],
+		"description": "Coerce a value to a specified type"
+	},
+	"Zig: @intCast": {
+		"prefix": "intcast",
+		"body": ["@intCast(${1:value})$0"],
+		"description": "Convert an integer to an inferred destination integer type with safety checking"
+	},
+	"Zig: @floatCast": {
+		"prefix": "floatcast",
+		"body": ["@floatCast(${1:value})$0"],
+		"description": "Convert a float to an inferred destination float type"
+	},
+	"Zig: @floatFromInt": {
+		"prefix": "floatfromint",
+		"body": ["@as(${1:f64}, @floatFromInt(${2:integer}))$0"],
+		"description": "Convert an integer to an explicitly selected floating-point type"
+	},
+	"Zig: @truncate": {
+		"prefix": "truncate",
+		"body": ["@truncate(${1:value})$0"],
+		"description": "Truncate an integer to a smaller inferred integer type"
+	},
+	"Zig: @bitCast": {
+		"prefix": "bitcast",
+		"body": ["@as(${1:DestinationType}, @bitCast(${2:value}))$0"],
+		"description": "Reinterpret the bits of a value as another same-size non-pointer type"
+	},
+	"Zig: @ptrCast": {
+		"prefix": "ptrcast",
+		"body": ["@as(${1:DestinationPointerType}, @ptrCast(${2:pointer}))$0"],
+		"description": "Cast between pointer types; the destination type must be inferable"
+	},
+	"Zig: @intFromPtr": {
+		"prefix": "intfromptr",
+		"body": ["@intFromPtr(${1:pointer})$0"],
+		"description": "Convert a pointer address to usize"
+	},
+	"Zig: @ptrFromInt": {
+		"prefix": "ptrfromint",
+		"body": ["@as(${1:PointerType}, @ptrFromInt(${2:address}))$0"],
+		"description": "Create a pointer from an integer address; caller must ensure validity"
+	},
+	"Zig: @alignCast": {
+		"prefix": "aligncast",
+		"body": ["@as(${1:AlignedPointerType}, @alignCast(${2:pointer}))$0"],
+		"description": "Assert and cast a pointer to a stronger alignment"
+	},
+	"Zig: @constCast": {
+		"prefix": "constcast",
+		"body": ["@constCast(${1:pointer})$0"],
+		"description": "Remove a const qualifier; only safe when the underlying data is actually mutable"
+	},
+	"Zig: @volatileCast": {
+		"prefix": "volatilecast",
+		"body": ["@volatileCast(${1:pointer})$0"],
+		"description": "Remove a volatile qualifier"
+	},
+	"Zig: @addrSpaceCast": {
+		"prefix": "addrspacecast",
+		"body": ["@addrSpaceCast(${1:pointer})$0"],
+		"description": "Cast a pointer between address spaces when supported"
+	},
+	"Zig: @sizeOf": {
+		"prefix": "sizeof",
+		"body": ["@sizeOf(${1:Type})$0"],
+		"description": "Get the size of a type in bytes"
+	},
+	"Zig: @alignOf": {
+		"prefix": "alignof",
+		"body": ["@alignOf(${1:Type})$0"],
+		"description": "Get the ABI alignment of a type in bytes"
+	},
+	"Zig: @bitSizeOf": {
+		"prefix": "bitsizeof",
+		"body": ["@bitSizeOf(${1:Type})$0"],
+		"description": "Get the size of a type in bits"
+	},
+	"Zig: @TypeOf": {
+		"prefix": "typeof",
+		"body": ["@TypeOf(${1:expression})$0"],
+		"description": "Get the type of an expression"
+	},
+	"Zig: @typeName": {
+		"prefix": "typename",
+		"body": ["@typeName(${1:Type})$0"],
+		"description": "Get the compile-time name of a type"
+	},
+	"Zig: @typeInfo": {
+		"prefix": "typeinfo",
+		"body": ["@typeInfo(${1:Type})$0"],
+		"description": "Inspect compile-time type information"
+	},
+	"Zig: @field": {
+		"prefix": "field",
+		"body": ["@field(${1:value}, \"${2:field_name}\")$0"],
+		"description": "Access a struct field by compile-time string name"
+	},
+	"Zig: @hasField": {
+		"prefix": "hasfield",
+		"body": ["@hasField(${1:Type}, \"${2:field_name}\")$0"],
+		"description": "Check whether a struct type has a field"
+	},
+	"Zig: @hasDecl": {
+		"prefix": "hasdecl",
+		"body": ["@hasDecl(${1:Namespace}, \"${2:declaration}\")$0"],
+		"description": "Check whether a namespace has a declaration"
+	},
+	"Zig: @fieldParentPtr": {
+		"prefix": "fieldparent",
+		"body": ["@fieldParentPtr(\"${1:field_name}\", ${2:field_pointer})$0"],
+		"description": "Get a parent struct pointer from one of its field pointers"
+	},
+	"Zig: @offsetOf": {
+		"prefix": "offsetof",
+		"body": ["@offsetOf(${1:Type}, \"${2:field_name}\")$0"],
+		"description": "Get the byte offset of a struct field"
+	},
+	"Zig: @bitOffsetOf": {
+		"prefix": "bitoffsetof",
+		"body": ["@bitOffsetOf(${1:Type}, \"${2:field_name}\")$0"],
+		"description": "Get the bit offset of a packed struct field"
+	},
+	"Zig: @import": {
+		"prefix": "import",
+		"body": ["@import(\"${1:module}\")$0"],
+		"description": "Import a module"
+	},
+	"Zig: @embedFile": {
+		"prefix": "embedfile",
+		"body": ["@embedFile(\"${1:path}\")$0"],
+		"description": "Embed a file as compile-time-known bytes"
+	},
+	"Zig: @compileError": {
+		"prefix": "compileerror",
+		"body": ["@compileError(\"${1:message}\");$0"],
+		"description": "Emit a compile-time error"
+	},
+	"Zig: @compileLog": {
+		"prefix": "compilelog",
+		"body": ["@compileLog(${1:expression});$0"],
+		"description": "Log values during compile-time evaluation"
+	},
+	"Zig: @errorName": {
+		"prefix": "errorname",
+		"body": ["@errorName(${1:error_value})$0"],
+		"description": "Get the name of an error value"
+	},
+	"Zig: @errorFromInt": {
+		"prefix": "errorfromint",
+		"body": ["@errorFromInt(${1:integer})$0"],
+		"description": "Convert an integer to an error value"
+	},
+	"Zig: @intFromError": {
+		"prefix": "intfromerror",
+		"body": ["@intFromError(${1:error_value})$0"],
+		"description": "Convert an error value to its integer code"
+	},
+	"Zig: @errorCast": {
+		"prefix": "errorcast",
+		"body": ["@errorCast(${1:error_value})$0"],
+		"description": "Cast an error union or error set to a narrower inferred error type"
+	},
+	"Zig: @backingInt": {
+		"prefix": "backingint",
+		"body": ["@backingInt(${1:enum_or_bitpack_value})$0"],
+		"description": "Get the backing integer for an enum or bitpack value"
+	},
+	"Zig: @fromBackingInt": {
+		"prefix": "frombackingint",
+		"body": ["@as(${1:DestinationType}, @fromBackingInt(${2:integer}))$0"],
+		"description": "Create an enum or bitpack value from its backing integer"
+	},
+	"Zig: @tagName": {
+		"prefix": "tagname",
+		"body": ["@tagName(${1:enum_or_union_value})$0"],
+		"description": "Get the active enum or tagged-union field name"
+	},
+	"Zig: @This": {
+		"prefix": "this",
+		"body": ["@This()$0"],
+		"description": "Refer to the current struct, union, enum or opaque type"
+	},
+	"Zig: @unionInit": {
+		"prefix": "unioninit",
+		"body": ["@unionInit(${1:UnionType}, \"${2:field_name}\", ${3:value})$0"],
+		"description": "Initialize a union field by name"
+	},
+	"Zig: @call": {
+		"prefix": "call",
+		"body": ["@call(.auto, ${1:function}, .{ ${2:arguments} })$0"],
+		"description": "Call a function through @call"
+	},
+	"Zig: @export": {
+		"prefix": "export",
+		"body": ["@export(${1:pointer}, .{ .name = \"${2:symbol_name}\" });$0"],
+		"description": "Export a symbol with a specified external name"
+	},
+	"Zig: @extern": {
+		"prefix": "extern",
+		"body": ["@extern(*const ${1:Type}, .{ .name = \"${2:symbol_name}\" })$0"],
+		"description": "Reference an external symbol; the first argument is a pointer type"
+	},
+	"Zig: @inComptime": {
+		"prefix": "incomptime",
+		"body": ["@inComptime()$0"],
+		"description": "Check whether the current expression is evaluated at compile time"
+	},
+	"Zig: @src": {
+		"prefix": "src",
+		"body": ["@src()$0"],
+		"description": "Get the current source location"
+	},
+	"Zig: @returnAddress": {
+		"prefix": "returnaddr",
+		"body": ["@returnAddress()$0"],
+		"description": "Get the current function return address"
+	},
+	"Zig: @frameAddress": {
+		"prefix": "frameaddr",
+		"body": ["@frameAddress()$0"],
+		"description": "Get the current stack frame address"
+	},
+	"Zig: @trap": {
+		"prefix": "trap",
+		"body": ["@trap();$0"],
+		"description": "Emit a trap instruction"
+	},
+	"Zig: @breakpoint": {
+		"prefix": "breakpoint",
+		"body": ["@breakpoint();$0"],
+		"description": "Insert a debugger breakpoint"
+	},
+	"Zig: @branchHint": {
+		"prefix": "branchhint",
+		"body": ["@branchHint(.${1:likely});$0"],
+		"description": "Provide a branch-likelihood hint to the optimizer"
+	},
+	"Zig: @setFloatMode": {
+		"prefix": "setfloatmode",
+		"body": ["@setFloatMode(.${1:optimized});$0"],
+		"description": "Set floating-point mode for the current scope"
+	},
+	"Zig: @setEvalBranchQuota": {
+		"prefix": "setquota",
+		"body": ["@setEvalBranchQuota(${1:10000});$0"],
+		"description": "Increase the compile-time evaluation branch quota"
+	},
+	"Zig: @trunc": {
+		"prefix": "trunc",
+		"body": ["@trunc(${1:value})$0"],
+		"description": "Round a float toward zero"
+	},
+	"Zig: @round": {
+		"prefix": "round",
+		"body": ["@round(${1:value})$0"],
+		"description": "Round a float to the nearest integer"
+	},
+	"Zig: @floor": {
+		"prefix": "floor",
+		"body": ["@floor(${1:value})$0"],
+		"description": "Round a float toward negative infinity"
+	},
+	"Zig: @ceil": {
+		"prefix": "ceil",
+		"body": ["@ceil(${1:value})$0"],
+		"description": "Round a float toward positive infinity"
+	},
+	"Zig: @sqrt": {
+		"prefix": "sqrt",
+		"body": ["@sqrt(${1:value})$0"],
+		"description": "Square root"
+	},
+	"Zig: @sin": {
+		"prefix": "sin",
+		"body": ["@sin(${1:value})$0"],
+		"description": "Sine; input is in radians"
+	},
+	"Zig: @cos": {
+		"prefix": "cos",
+		"body": ["@cos(${1:value})$0"],
+		"description": "Cosine; input is in radians"
+	},
+	"Zig: @tan": {
+		"prefix": "tan",
+		"body": ["@tan(${1:value})$0"],
+		"description": "Tangent; input is in radians"
+	},
+	"Zig: @exp": {
+		"prefix": "exp",
+		"body": ["@exp(${1:value})$0"],
+		"description": "Base-e exponential"
+	},
+	"Zig: @exp2": {
+		"prefix": "exp2",
+		"body": ["@exp2(${1:value})$0"],
+		"description": "Base-2 exponential"
+	},
+	"Zig: @log": {
+		"prefix": "log",
+		"body": ["@log(${1:value})$0"],
+		"description": "Natural logarithm"
+	},
+	"Zig: @log2": {
+		"prefix": "log2",
+		"body": ["@log2(${1:value})$0"],
+		"description": "Base-2 logarithm"
+	},
+	"Zig: @log10": {
+		"prefix": "log10",
+		"body": ["@log10(${1:value})$0"],
+		"description": "Base-10 logarithm"
+	},
+	"Zig: @abs": {
+		"prefix": "abs",
+		"body": ["@abs(${1:value})$0"],
+		"description": "Absolute value"
+	},
+	"Zig: @max": {
+		"prefix": "max",
+		"body": ["@max(${1:left}, ${2:right})$0"],
+		"description": "Maximum of two values"
+	},
+	"Zig: @min": {
+		"prefix": "min",
+		"body": ["@min(${1:left}, ${2:right})$0"],
+		"description": "Minimum of two values"
+	},
+	"Zig: @divExact": {
+		"prefix": "divexact",
+		"body": ["@divExact(${1:numerator}, ${2:denominator})$0"],
+		"description": "Exact integer division"
+	},
+	"Zig: @divFloor": {
+		"prefix": "divfloor",
+		"body": ["@divFloor(${1:numerator}, ${2:denominator})$0"],
+		"description": "Integer division rounded toward negative infinity"
+	},
+	"Zig: @divTrunc": {
+		"prefix": "divtrunc",
+		"body": ["@divTrunc(${1:numerator}, ${2:denominator})$0"],
+		"description": "Integer division rounded toward zero"
+	},
+	"Zig: @divCeil": {
+		"prefix": "divceil",
+		"body": ["@divCeil(${1:numerator}, ${2:denominator})$0"],
+		"description": "Integer division rounded toward positive infinity"
+	},
+	"Zig: @mod": {
+		"prefix": "mod",
+		"body": ["@mod(${1:numerator}, ${2:denominator})$0"],
+		"description": "Mathematical modulus"
+	},
+	"Zig: @rem": {
+		"prefix": "rem",
+		"body": ["@rem(${1:numerator}, ${2:denominator})$0"],
+		"description": "Remainder operation"
+	},
+	"Zig: @clz": {
+		"prefix": "clz",
+		"body": ["@clz(${1:value})$0"],
+		"description": "Count leading zero bits"
+	},
+	"Zig: @ctz": {
+		"prefix": "ctz",
+		"body": ["@ctz(${1:value})$0"],
+		"description": "Count trailing zero bits"
+	},
+	"Zig: @popCount": {
+		"prefix": "popcount",
+		"body": ["@popCount(${1:value})$0"],
+		"description": "Count set bits"
+	},
+	"Zig: @byteSwap": {
+		"prefix": "byteswap",
+		"body": ["@byteSwap(${1:value})$0"],
+		"description": "Swap byte order"
+	},
+	"Zig: @bitReverse": {
+		"prefix": "bitreverse",
+		"body": ["@bitReverse(${1:value})$0"],
+		"description": "Reverse the bit order"
+	},
+	"Zig: @addWithOverflow": {
+		"prefix": "addoverflow",
+		"body": ["@addWithOverflow(${1:left}, ${2:right})$0"],
+		"description": "Add and return the result plus an overflow flag"
+	},
+	"Zig: @subWithOverflow": {
+		"prefix": "suboverflow",
+		"body": ["@subWithOverflow(${1:left}, ${2:right})$0"],
+		"description": "Subtract and return the result plus an overflow flag"
+	},
+	"Zig: @mulWithOverflow": {
+		"prefix": "muloverflow",
+		"body": ["@mulWithOverflow(${1:left}, ${2:right})$0"],
+		"description": "Multiply and return the result plus an overflow flag"
+	},
+	"Zig: @shlExact": {
+		"prefix": "shlexact",
+		"body": ["@shlExact(${1:value}, ${2:shift})$0"],
+		"description": "Exact left shift; traps if significant bits are shifted out"
+	},
+	"Zig: @shrExact": {
+		"prefix": "shrexact",
+		"body": ["@shrExact(${1:value}, ${2:shift})$0"],
+		"description": "Exact right shift"
+	},
+	"Zig: @Vector Type": {
+		"prefix": "vector",
+		"body": ["@Vector(${1:lanes}, ${2:ElementType})$0"],
+		"description": "Declare a SIMD vector type"
+	},
+	"Zig: @splat": {
+		"prefix": "splat",
+		"body": ["@as(${1:VectorOrArrayType}, @splat(${2:value}))$0"],
+		"description": "Create an array or vector filled with one repeated value"
+	},
+	"Zig: @reduce": {
+		"prefix": "reduce",
+		"body": ["@reduce(.${1:Add}, ${2:vector})$0"],
+		"description": "Reduce a vector into a scalar using a supported operation"
+	},
+	"Zig: @memcpy": {
+		"prefix": "memcpy",
+		"body": ["@memcpy(${1:destination}, ${2:source});$0"],
+		"description": "Copy bytes between non-overlapping memory regions"
+	},
+	"Zig: @memmove": {
+		"prefix": "memmove",
+		"body": ["@memmove(${1:destination}, ${2:source});$0"],
+		"description": "Move bytes when source and destination may overlap"
+	},
+	"Zig: @memset": {
+		"prefix": "memset",
+		"body": ["@memset(${1:destination}, ${2:value});$0"],
+		"description": "Fill a slice or array with one value"
+	},
+	"Zig: @memcpy Slice": {
+		"prefix": "memcpyslice",
+		"body": [
+			"@memcpy(${1:destination}[0..${2:count}], ${3:source}[0..${2:count}]);$0"
+		],
+		"description": "Copy a specified number of elements between slices"
+	},
+	"Zig: Atomic Load": {
+		"prefix": "atomicload",
+		"body": ["@atomicLoad(${1:Type}, ${2:pointer}, .${3:seq_cst})$0"],
+		"description": "Atomically load a value; choose an ordering from std.lang.AtomicOrder"
+	},
+	"Zig: Atomic Store": {
+		"prefix": "atomicstore",
+		"body": [
+			"@atomicStore(${1:Type}, ${2:pointer}, ${3:value}, .${4:seq_cst});$0"
+		],
+		"description": "Atomically store a value"
+	},
+	"Zig: Atomic RMW": {
+		"prefix": "atomicrmw",
+		"body": [
+			"@atomicRmw(${1:Type}, ${2:pointer}, .${3:Add}, ${4:operand}, .${5:seq_cst})$0"
+		],
+		"description": "Atomically read-modify-write a value"
+	},
+	"Zig: Compare Exchange Strong": {
+		"prefix": "cmpxchg",
+		"body": [
+			"@cmpxchgStrong(${1:Type}, ${2:pointer}, ${3:expected}, ${4:replacement}, .${5:seq_cst}, .${6:seq_cst})$0"
+		],
+		"description": "Strong atomic compare-and-exchange"
+	},
+	"Zig: Compare Exchange Weak": {
+		"prefix": "cmpxchgweak",
+		"body": [
+			"@cmpxchgWeak(${1:Type}, ${2:pointer}, ${3:expected}, ${4:replacement}, .${5:seq_cst}, .${6:seq_cst})$0"
+		],
+		"description": "Weak atomic compare-and-exchange; commonly used inside retry loops"
+	},
+	"Zig: Process GPA": {
+		"prefix": "gpa",
+		"body": ["const allocator = init.gpa;$0"],
+		"description": "Use the general-purpose allocator provided by std.process.Init"
+	},
+	"Zig: Process Arena Allocator": {
+		"prefix": "arenaalloc",
+		"body": ["const allocator = init.arena.allocator();$0"],
+		"description": "Get the process arena allocator; allocations are released with the arena"
+	},
+	"Zig: Page Allocator": {
+		"prefix": "pagealloc",
+		"body": ["const allocator = std.heap.page_allocator;$0"],
+		"description": "Use the page allocator directly; suitable only when its lifetime and behavior fit the use case"
+	},
+	"Zig: Allocator Allocate Slice": {
+		"prefix": "allocslice",
+		"body": [
+			"const ${1:items} = try ${2:allocator}.alloc(${3:Type}, ${4:length});$0"
+		],
+		"description": "Allocate a slice with an allocator"
+	},
+	"Zig: Allocator Create": {
+		"prefix": "alloccreate",
+		"body": ["const ${1:item} = try ${2:allocator}.create(${3:Type});$0"],
+		"description": "Allocate one item with an allocator"
+	},
+	"Zig: Allocator Free Slice": {
+		"prefix": "freeslice",
+		"body": ["${1:allocator}.free(${2:items});$0"],
+		"description": "Free a slice allocated by the same allocator"
+	},
+	"Zig: Allocator Destroy Item": {
+		"prefix": "destroy",
+		"body": ["${1:allocator}.destroy(${2:item});$0"],
+		"description": "Destroy one item allocated with allocator.create"
+	},
+	"Zig: Allocator Defer Free": {
+		"prefix": "deferfree",
+		"body": ["defer ${1:allocator}.free(${2:items});$0"],
+		"description": "Schedule freeing an allocated slice at scope exit"
+	},
+	"Zig: Allocator Defer Destroy": {
+		"prefix": "deferdestroy",
+		"body": ["defer ${1:allocator}.destroy(${2:item});$0"],
+		"description": "Schedule destroying an allocated item at scope exit"
+	},
+	"Zig: ArrayList Empty": {
+		"prefix": "arraylist",
+		"body": ["var ${1:list}: std.ArrayList(${2:T}) = .empty;$0"],
+		"description": "Initialize an unmanaged std.ArrayList using the Zig master .empty API"
+	},
+	"Zig: ArrayList with Defer": {
+		"prefix": "arraylistfull",
+		"body": [
+			"var ${1:list}: std.ArrayList(${2:T}) = .empty;",
+			"defer ${1:list}.deinit(${3:allocator});",
+			"$0"
+		],
+		"description": "Create an ArrayList and ensure its allocated memory is released"
+	},
+	"Zig: ArrayList Append": {
+		"prefix": "listappend",
+		"body": ["try ${1:list}.append(${2:allocator}, ${3:value});$0"],
+		"description": "Append an item; Zig master ArrayList methods receive the allocator"
+	},
+	"Zig: ArrayList Append Slice": {
+		"prefix": "listappendslice",
+		"body": ["try ${1:list}.appendSlice(${2:allocator}, ${3:items});$0"],
+		"description": "Append all items from a slice"
+	},
+	"Zig: ArrayList Ensure Capacity": {
+		"prefix": "listcapacity",
+		"body": [
+			"try ${1:list}.ensureTotalCapacity(${2:allocator}, ${3:capacity});$0"
+		],
+		"description": "Ensure ArrayList has capacity for the requested number of elements"
+	},
+	"Zig: ArrayList Items": {
+		"prefix": "listitems",
+		"body": ["${1:list}.items$0"],
+		"description": "Access the ArrayList contents as a slice"
+	},
+	"Zig: ArrayList Clone": {
+		"prefix": "listclone",
+		"body": ["var ${1:copy} = try ${2:list}.clone(${3:allocator});$0"],
+		"description": "Clone an unmanaged ArrayList using an allocator"
+	},
+	"Zig: ArrayList Deinit": {
+		"prefix": "listdeinit",
+		"body": ["defer ${1:list}.deinit(${2:allocator});$0"],
+		"description": "Release memory owned by an unmanaged ArrayList"
+	},
+	"Zig: Bounded ArrayList": {
+		"prefix": "listbounded",
+		"body": [
+			"var ${1:buffer}: [${2:capacity}]${3:T} = undefined;",
+			"var ${4:list} = std.ArrayList(${3:T}).initBuffer(&${1:buffer});",
+			"$0"
+		],
+		"description": "Create a fixed-capacity ArrayList backed by a caller-owned array buffer"
+	},
+	"Zig: Testing Allocator": {
+		"prefix": "testalloc",
+		"body": ["const allocator = std.testing.allocator;$0"],
+		"description": "Use the testing allocator; leaks are reported by the test runner"
+	},
+	"Zig: Test Block": {
+		"prefix": "test",
+		"body": ["test \"${1:description}\" {", "    $0", "}"],
+		"description": "Declare a Zig unit test"
+	},
+	"Zig: Expect": {
+		"prefix": "expect",
+		"body": ["try std.testing.expect(${1:condition});$0"],
+		"description": "Assert that a boolean condition is true in a test"
+	},
+	"Zig: Expect Equal": {
+		"prefix": "expecteq",
+		"body": ["try std.testing.expectEqual(${1:expected}, ${2:actual});$0"],
+		"description": "Assert equality between two values"
+	},
+	"Zig: Expect Equal Slices": {
+		"prefix": "expecteqslices",
+		"body": [
+			"try std.testing.expectEqualSlices(${1:T}, ${2:expected}, ${3:actual});$0"
+		],
+		"description": "Assert that two slices contain equal elements"
+	},
+	"Zig: Expect Equal Strings": {
+		"prefix": "expecteqstr",
+		"body": [
+			"try std.testing.expectEqualStrings(${1:expected}, ${2:actual});$0"
+		],
+		"description": "Assert equality between two strings"
+	},
+	"Zig: Expect Error": {
+		"prefix": "expecterr",
+		"body": [
+			"try std.testing.expectError(${1:error.Expected}, ${2:expression});$0"
+		],
+		"description": "Assert that an expression returns a specific error"
+	},
+	"Zig: Test Skip": {
+		"prefix": "testskip",
+		"body": ["return error.SkipZigTest;$0"],
+		"description": "Skip the current test"
+	},
+	"Zig: Build File Header": {
+		"prefix": "buildheader",
+		"body": [
+			"const std = @import(\"std\");",
+			"",
+			"pub fn build(b: *std.Build) void {",
+			"    const target = b.standardTargetOptions(.{});",
+			"    const optimize = b.standardOptimizeOption(.{});",
+			"    $0",
+			"}"
+		],
+		"description": "Create a build.zig entry point with target and optimize options"
+	},
+	"Zig: Build Executable": {
+		"prefix": "buildexe",
+		"body": [
+			"const exe = b.addExecutable(.{",
+			"    .name = \"${1:app_name}\",",
+			"    .root_module = b.createModule(.{",
+			"        .root_source_file = b.path(\"${2:src/main.zig}\"),",
+			"        .target = target,",
+			"        .optimize = optimize,",
+			"    }),",
+			"});",
+			"b.installArtifact(exe);",
+			"$0"
+		],
+		"description": "Add and install an executable using the current Zig build API"
+	},
+	"Zig: Build Library": {
+		"prefix": "buildlib",
+		"body": [
+			"const lib = b.addLibrary(.{",
+			"    .name = \"${1:library_name}\",",
+			"    .linkage = .${2:static},",
+			"    .root_module = b.createModule(.{",
+			"        .root_source_file = b.path(\"${3:src/lib.zig}\"),",
+			"        .target = target,",
+			"        .optimize = optimize,",
+			"    }),",
+			"});",
+			"b.installArtifact(lib);",
+			"$0"
+		],
+		"description": "Add and install a static or dynamic library"
+	},
+	"Zig: Build Object": {
+		"prefix": "buildobj",
+		"body": [
+			"const obj = b.addObject(.{",
+			"    .name = \"${1:object_name}\",",
+			"    .root_module = b.createModule(.{",
+			"        .root_source_file = b.path(\"${2:src/object.zig}\"),",
+			"        .target = target,",
+			"        .optimize = optimize,",
+			"    }),",
+			"});",
+			"b.installArtifact(obj);",
+			"$0"
+		],
+		"description": "Add and install an object file"
+	},
+	"Zig: Build Run Step": {
+		"prefix": "buildrun",
+		"body": [
+			"const run_cmd = exe.run();",
+			"if (b.args) |args| run_cmd.addArgs(args);",
+			"const run_step = b.step(\"run\", \"Run the application\");",
+			"run_step.dependOn(&run_cmd.step);",
+			"$0"
+		],
+		"description": "Add a run step that forwards command-line arguments"
+	},
+	"Zig: Build Test Step": {
+		"prefix": "buildtest",
+		"body": [
+			"const tests = b.addTest(.{",
+			"    .root_module = b.createModule(.{",
+			"        .root_source_file = b.path(\"${1:src/main.zig}\"),",
+			"        .target = target,",
+			"        .optimize = optimize,",
+			"    }),",
+			"});",
+			"const run_tests = b.addRunArtifact(tests);",
+			"const test_step = b.step(\"test\", \"Run unit tests\");",
+			"test_step.dependOn(&run_tests.step);",
+			"$0"
+		],
+		"description": "Create a zig build test step"
+	},
+	"Zig: Build Module": {
+		"prefix": "buildmodule",
+		"body": [
+			"const module = b.createModule(.{",
+			"    .root_source_file = b.path(\"${1:src/module.zig}\"),",
+			"    .target = target,",
+			"    .optimize = optimize,",
+			"});",
+			"$0"
+		],
+		"description": "Create a reusable module for build artifacts"
+	},
+	"Zig: Build Options": {
+		"prefix": "buildoptions",
+		"body": [
+			"const optimize = b.standardOptimizeOption(.{});",
+			"const target = b.standardTargetOptions(.{});",
+			"$0"
+		],
+		"description": "Read standard target and optimization options"
+	},
+	"Zig: Plain Main without Process Init": {
+		"prefix": "mainplain",
+		"body": [
+			"const std = @import(\"std\");",
+			"",
+			"pub fn main() void {",
+			"    $0",
+			"}"
+		],
+		"description": "Small entry point when you only need things such as std.debug.print and no process Io"
+	},
+	"Zig: Process Context Locals": {
+		"prefix": "initlocals",
+		"body": [
+			"const io = init.io;",
+			"const gpa = init.gpa;",
+			"const arena = init.arena.allocator();",
+			"$0"
+		],
+		"description": "Get the current Zig master Io, general-purpose allocator and process arena"
+	},
+	"Zig: Process Io Local": {
+		"prefix": "iovar",
+		"body": ["const io = init.io;$0"],
+		"description": "Get std.Io from std.process.Init"
+	},
+	"Zig: Process GPA Local": {
+		"prefix": "gpalocal",
+		"body": ["const gpa = init.gpa;$0"],
+		"description": "Get the process general-purpose allocator"
+	},
+	"Zig: Process Arena Local": {
+		"prefix": "arenalocal",
+		"body": ["const arena = init.arena.allocator();$0"],
+		"description": "Get the process arena allocator"
+	},
+	"Zig: Print Decimal": {
+		"prefix": "pint",
+		"body": ["std.debug.print(\"{d}\\n\", .{${1:value}});$0"],
+		"description": "Shortcut for decimal output: {d} plus newline (stderr)"
+	},
+	"Zig: Print Any": {
+		"prefix": "pany",
+		"body": ["std.debug.print(\"{any}\\n\", .{${1:value}});$0"],
+		"description": "Shortcut for generic output: {any} plus newline (stderr)"
+	},
+	"Zig: Print Text": {
+		"prefix": "pstr",
+		"body": ["std.debug.print(\"{s}\\n\", .{${1:text}});$0"],
+		"description": "Shortcut for text output: {s} plus newline (stderr)"
+	},
+	"Zig: Print Character": {
+		"prefix": "pchar",
+		"body": ["std.debug.print(\"{c}\\n\", .{${1:character}});$0"],
+		"description": "Print one byte as a character using {c}; newline included"
+	},
+	"Zig: Print Enum Tag": {
+		"prefix": "ptag",
+		"body": ["std.debug.print(\"{t}\\n\", .{${1:enum_or_error}});$0"],
+		"description": "Print enum tags or error names using {t}; newline included"
+	},
+	"Zig: Print Optional": {
+		"prefix": "poptional",
+		"body": ["std.debug.print(\"{?}\\n\", .{${1:optional_value}});$0"],
+		"description": "Print an optional value using {?}; newline included"
+	},
+	"Zig: Print Error Union": {
+		"prefix": "perr",
+		"body": ["std.debug.print(\"{!}\\n\", .{${1:error_union}});$0"],
+		"description": "Print an error union using {!}; newline included"
+	},
+	"Zig: Print Pointer": {
+		"prefix": "pptr",
+		"body": ["std.debug.print(\"{*}\\n\", .{${1:pointer}});$0"],
+		"description": "Print a pointer using {*}; newline included"
+	},
+	"Zig: Print Octal": {
+		"prefix": "poct",
+		"body": ["std.debug.print(\"{o}\\n\", .{${1:value}});$0"],
+		"description": "Print octal using {o}; newline included"
+	},
+	"Zig: Print UTF-8 Code Point": {
+		"prefix": "putf8",
+		"body": ["std.debug.print(\"{u}\\n\", .{${1:code_point}});$0"],
+		"description": "Print a Unicode code point as UTF-8 using {u}; newline included"
+	},
+	"Zig: Print Two Values": {
+		"prefix": "p2",
+		"body": [
+			"std.debug.print(\"{any} | {any}\\n\", .{ ${1:first}, ${2:second} });$0"
+		],
+		"description": "Print two values with separators and newline"
+	},
+	"Zig: Print Three Values": {
+		"prefix": "p3",
+		"body": [
+			"std.debug.print(\"{any} | {any} | {any}\\n\", .{ ${1:first}, ${2:second}, ${3:third} });$0"
+		],
+		"description": "Print three values with separators and newline"
+	},
+	"Zig: Print Four Values": {
+		"prefix": "p4",
+		"body": [
+			"std.debug.print(\"{any} | {any} | {any} | {any}\\n\", .{ ${1:first}, ${2:second}, ${3:third}, ${4:fourth} });$0"
+		],
+		"description": "Print four values with separators and newline"
+	},
+	"Zig: Print Label and Any Value": {
+		"prefix": "plabel",
+		"body": [
+			"std.debug.print(\"{s}: {any}\\n\", .{ \"${1:label}\", ${2:value} });$0"
+		],
+		"description": "Print a label and a value without writing the format tuple manually"
+	},
+	"Zig: Print Label and Decimal": {
+		"prefix": "plabeln",
+		"body": [
+			"std.debug.print(\"{s}: {d}\\n\", .{ \"${1:label}\", ${2:value} });$0"
+		],
+		"description": "Print a label and decimal number"
+	},
+	"Zig: Print Label and String": {
+		"prefix": "plabels",
+		"body": [
+			"std.debug.print(\"{s}: {s}\\n\", .{ \"${1:label}\", ${2:text} });$0"
+		],
+		"description": "Print a label and text"
+	},
+	"Zig: Print Static Text": {
+		"prefix": "ptext",
+		"body": ["std.debug.print(\"${1:message}\\n\", .{});$0"],
+		"description": "Print a fixed message; newline and empty tuple are included"
+	},
+	"Zig: Debug Print Call": {
+		"prefix": "dbgprint",
+		"body": ["std.debug.print(\"${1:format}\\n\", .{${2:args}});$0"],
+		"description": "Insert a formatted std.debug.print call with newline"
+	},
+	"Zig: Stdout Formatted Writer": {
+		"prefix": "stdoutfmt",
+		"body": [
+			"var stdout_buffer: [${1:1024}]u8 = undefined;",
+			"var stdout_writer = std.Io.File.stdout().writerStreaming(init.io, &stdout_buffer);",
+			"try stdout_writer.interface.print(\"${2:format}\\n\", .{${3:args}});",
+			"try stdout_writer.interface.flush();",
+			"$0"
+		],
+		"description": "Formatted buffered stdout for main(init: std.process.Init); flush is required"
+	},
+	"Zig: Stdout Raw Line": {
+		"prefix": "stdoutline",
+		"body": [
+			"try std.Io.File.stdout().writeStreamingAll(init.io, \"${1:text}\\n\");$0"
+		],
+		"description": "Write a literal line to stdout using Zig master std.Io"
+	},
+	"Zig: Stderr Raw Line": {
+		"prefix": "stderrline",
+		"body": [
+			"try std.Io.File.stderr().writeStreamingAll(init.io, \"${1:text}\\n\");$0"
+		],
+		"description": "Write a literal line to stderr using Zig master std.Io"
+	},
+	"Zig: Print to Fixed Buffer": {
+		"prefix": "memprint",
+		"body": [
+			"var format_buffer: [${1:256}]u8 = undefined;",
+			"const formatted = try std.mem.print(&format_buffer, \"${2:format}\", .{${3:args}});",
+			"$0"
+		],
+		"description": "Format into a caller-owned fixed buffer using current std.mem.print"
+	},
+	"Zig: Print to Allocated Buffer": {
+		"prefix": "allocprint",
+		"body": [
+			"const formatted = try ${1:gpa}.print(\"${2:format}\", .{${3:args}});",
+			"defer ${1:gpa}.free(formatted);",
+			"$0"
+		],
+		"description": "Format into allocator-owned memory using Allocator.print; free the returned slice"
+	},
+	"Zig: Allocating Writer": {
+		"prefix": "writeralloc",
+		"body": [
+			"var output = std.Io.Writer.Allocating.init(${1:gpa});",
+			"defer output.deinit();",
+			"try output.writer.print(\"${2:format}\", .{${3:args}});",
+			"const formatted = output.written();",
+			"$0"
+		],
+		"description": "Build formatted text in a growable in-memory Writer"
+	},
+	"Zig: Custom Format Method": {
+		"prefix": "formatmethod",
+		"body": [
+			"pub fn format(self: @This(), writer: *std.Io.Writer) std.Io.Writer.Error!void {",
+			"    try writer.print(\"${1:format}\", .{${2:self.field}});",
+			"}"
+		],
+		"description": "Implement Zig master custom formatting; call it with the {f} format specifier"
+	},
+	"Zig: Print Custom Formatted Value": {
+		"prefix": "pformat",
+		"body": ["std.debug.print(\"{f}\\n\", .{${1:value}});$0"],
+		"description": "Call a type custom format method using the current {f} specifier"
+	},
+	"Zig: Array with Inferred Element Count": {
+		"prefix": "arrayn",
+		"body": ["const ${1:items} = [_]${2:u8}{ ${3:values} };$0"],
+		"description": "Infer an array length from its initializer"
+	},
+	"Zig: Empty Array": {
+		"prefix": "arrayempty",
+		"body": ["const ${1:items}: [${2:0}]${3:u8} = .{};$0"],
+		"description": "Declare a zero-length array with an explicit element type"
+	},
+	"Zig: Array Copy to Mutable": {
+		"prefix": "arrayclone",
+		"body": ["var ${1:copy}: [${2:length}]${3:u8} = ${4:source};$0"],
+		"description": "Copy an array value into a new mutable array; source and destination types must match"
+	},
+	"Zig: Mutable Array to Immutable Slice": {
+		"prefix": "sliceviewconst",
+		"body": ["const ${1:view}: []const ${2:u8} = ${3:array}[0..];$0"],
+		"description": "Create a read-only slice view over a mutable array"
+	},
+	"Zig: Mutable Array to Mutable Slice": {
+		"prefix": "sliceviewmut",
+		"body": ["const ${1:view}: []${2:u8} = ${3:array}[0..];$0"],
+		"description": "Create a mutable slice view over a mutable array"
+	},
+	"Zig: Slice Copy to Array Value": {
+		"prefix": "slicecopyarray",
+		"body": [
+			"const ${1:array}: [${2:length}]${3:u8} = ${4:slice}[0..${2:length}].*;$0"
+		],
+		"description": "Copy a known-length slice into an array value; runtime length must match the array length"
+	},
+	"Zig: Array Element Swap": {
+		"prefix": "arrayswap",
+		"body": [
+			"std.mem.swap(${1:ElementType}, &${2:array}[${3:left_index}], &${2:array}[${4:right_index}]);$0"
+		],
+		"description": "Swap two array elements using std.mem.swap"
+	},
+	"Zig: Array Fill": {
+		"prefix": "arrayfill",
+		"body": ["@memset(&${1:array}, ${2:value});$0"],
+		"description": "Fill every element of an array with the same value"
+	},
+	"Zig: Slice Fill": {
+		"prefix": "slicefill",
+		"body": ["@memset(${1:slice}, ${2:value});$0"],
+		"description": "Fill every element of a mutable slice with the same value"
+	},
+	"Zig: Slice Iterate with Index": {
+		"prefix": "sliceeach",
+		"body": ["for (${1:slice}, 0..) |${2:item}, ${3:index}| {\n    $0\n}"],
+		"description": "Iterate a slice and receive each element with its index"
+	},
+	"Zig: Slice Copy with memcpy": {
+		"prefix": "slicememcpy",
+		"body": ["@memcpy(${1:destination}, ${2:source});$0"],
+		"description": "Copy equal-length non-overlapping slices; destination must be mutable"
+	},
+	"Zig: Slice Byte Length": {
+		"prefix": "bytelen",
+		"body": ["${1:bytes}.len$0"],
+		"description": "Get the number of bytes in a byte slice; not Unicode code-point count"
+	},
+	"Zig: String Byte Length": {
+		"prefix": "strlen",
+		"body": ["${1:text}.len$0"],
+		"description": "Get UTF-8 byte length of a string slice"
+	},
+	"Zig: Find Byte Sequence": {
+		"prefix": "memfind",
+		"body": ["std.mem.find(u8, ${1:haystack}, ${2:needle})$0"],
+		"description": "Find a byte sequence using the current std.mem.find API"
+	},
+	"Zig: Find Single Byte": {
+		"prefix": "memfindbyte",
+		"body": ["std.mem.findScalar(u8, ${1:bytes}, ${2:byte})$0"],
+		"description": "Find a single byte using std.mem.findScalar"
+	},
+	"Zig: Compare Byte Slices": {
+		"prefix": "memeql",
+		"body": ["std.mem.eql(u8, ${1:left}, ${2:right})$0"],
+		"description": "Compare two byte slices for exact equality"
+	},
+	"Zig: Cut at Delimiter": {
+		"prefix": "memcut",
+		"body": ["std.mem.cut(u8, ${1:text}, \"${2:delimiter}\")$0"],
+		"description": "Split a byte slice once at a delimiter sequence; returns an optional pair"
+	},
+	"Zig: Split by Sequence": {
+		"prefix": "memsplit",
+		"body": ["std.mem.splitSequence(u8, ${1:text}, \"${2:delimiter}\")$0"],
+		"description": "Iterate through segments separated by a byte sequence"
+	},
+	"Zig: Tokenize by Scalar": {
+		"prefix": "memtoken",
+		"body": ["std.mem.tokenizeScalar(u8, ${1:text}, ${2:delimiter})$0"],
+		"description": "Iterate non-empty tokens separated by one byte"
+	},
+	"Zig: Duplicate String": {
+		"prefix": "strdupe",
+		"body": ["try ${1:gpa}.dupe(u8, ${2:text})$0"],
+		"description": "Allocate an independent copy of a byte slice"
+	},
+	"Zig: Concatenate Strings": {
+		"prefix": "strconcat",
+		"body": ["try std.mem.concat(${1:gpa}, u8, &.{ ${2:left}, ${3:right} })$0"],
+		"description": "Allocate a concatenated byte slice from multiple parts"
+	},
+	"Zig: Join Strings": {
+		"prefix": "strjoin",
+		"body": ["try std.mem.join(${1:gpa}, \"${2:separator}\", ${3:parts})$0"],
+		"description": "Join a slice of strings with a separator using an allocator"
+	},
+	"Zig: Parse Integer": {
+		"prefix": "parseint",
+		"body": ["try std.fmt.parseInt(${1:i64}, ${2:text}, ${3:10})$0"],
+		"description": "Parse an integer from text using the chosen base"
+	},
+	"Zig: Parse Unsigned Integer": {
+		"prefix": "parseuint",
+		"body": ["try std.fmt.parseUnsigned(${1:u64}, ${2:text}, ${3:10})$0"],
+		"description": "Parse an unsigned integer from text using the chosen base"
+	},
+	"Zig: Parse Float": {
+		"prefix": "parsefloat",
+		"body": ["try std.fmt.parseFloat(${1:f64}, ${2:text})$0"],
+		"description": "Parse a floating-point number from text"
+	},
+	"Zig: UTF-8 Validate": {
+		"prefix": "utf8valid",
+		"body": ["std.unicode.utf8ValidateSlice(${1:text})$0"],
+		"description": "Check whether a byte slice is valid UTF-8"
+	},
+	"Zig: Open File for Reading": {
+		"prefix": "fileopen",
+		"body": [
+			"const dir = std.Io.Dir.cwd();",
+			"const file = try dir.openFile(init.io, \"${1:path}\", .{});",
+			"defer file.close(init.io);",
+			"$0"
+		],
+		"description": "Open a file using the current std.Io filesystem API"
+	},
+	"Zig: Create File for Writing": {
+		"prefix": "filecreate",
+		"body": [
+			"const dir = std.Io.Dir.cwd();",
+			"const file = try dir.createFile(init.io, \"${1:path}\", .{});",
+			"defer file.close(init.io);",
+			"$0"
+		],
+		"description": "Create a file using std.Io.Dir and close it with the same Io context"
+	},
+	"Zig: File Streaming Reader Setup": {
+		"prefix": "filereader",
+		"body": [
+			"var read_buffer: [${1:4096}]u8 = undefined;",
+			"var file_reader = ${2:file}.readerStreaming(init.io, &read_buffer);",
+			"const reader = &file_reader.interface;",
+			"$0"
+		],
+		"description": "Create a buffered streaming reader for an opened std.Io.File"
+	},
+	"Zig: File Streaming Writer Setup": {
+		"prefix": "filewriter",
+		"body": [
+			"var write_buffer: [${1:4096}]u8 = undefined;",
+			"var file_writer = ${2:file}.writerStreaming(init.io, &write_buffer);",
+			"const writer = &file_writer.interface;",
+			"$0"
+		],
+		"description": "Create a buffered streaming writer for an opened std.Io.File"
+	},
+	"Zig: Write All to File Writer": {
+		"prefix": "filewrite",
+		"body": ["try ${1:writer}.writeAll(${2:bytes});$0"],
+		"description": "Write all bytes to a std.Io.Writer interface"
+	},
+	"Zig: Flush Writer": {
+		"prefix": "flush",
+		"body": ["try ${1:writer}.flush();$0"],
+		"description": "Flush a buffered std.Io.Writer so pending bytes are sent"
+	},
+	"Zig: Iterate Process Arguments": {
+		"prefix": "argsiter",
+		"body": [
+			"var args = init.minimal.args.iterate();",
+			"while (args.next()) |arg| {",
+			"    $0",
+			"}"
+		],
+		"description": "Iterate process command-line arguments from std.process.Init"
+	},
+	"Zig: Process Arguments to Slice": {
+		"prefix": "argsslice",
+		"body": ["const args = try init.minimal.args.toSlice(${1:arena});$0"],
+		"description": "Collect command-line arguments into a slice using an allocator"
+	},
+	"Zig: ArrayList Preallocated": {
+		"prefix": "arraylistcap",
+		"body": [
+			"var ${1:list} = try std.ArrayList(${2:T}).initCapacity(${3:gpa}, ${4:capacity});$0"
+		],
+		"description": "Create an ArrayList with capacity reserved up front"
+	},
+	"Zig: ArrayList Append Assume Capacity": {
+		"prefix": "listappendassume",
+		"body": ["${1:list}.appendAssumeCapacity(${2:value});$0"],
+		"description": "Append without allocation after ensuring capacity first"
+	},
+	"Zig: ArrayList Convert to Owned Slice": {
+		"prefix": "listowned",
+		"body": ["const ${1:items} = try ${2:list}.toOwnedSlice(${3:gpa});$0"],
+		"description": "Transfer an ArrayList backing allocation to a caller-owned slice; deinit behavior changes"
+	},
+	"Zig: Managed String HashMap": {
+		"prefix": "stringmap",
+		"body": [
+			"var ${1:map}: std.StringHashMap(${2:ValueType}) = .init(${3:gpa});",
+			"defer ${1:map}.deinit();",
+			"$0"
+		],
+		"description": "Create a managed StringHashMap; it stores its allocator"
+	},
+	"Zig: Managed String HashMap Put": {
+		"prefix": "mapput",
+		"body": ["try ${1:map}.put(${2:key}, ${3:value});$0"],
+		"description": "Insert or replace a key-value pair in a managed map"
+	},
+	"Zig: Managed String HashMap Get": {
+		"prefix": "mapget",
+		"body": ["if (${1:map}.get(${2:key})) |value| {\n    $0\n}"],
+		"description": "Look up a value in a managed map using optional capture"
+	},
+	"Zig: Unmanaged String HashMap": {
+		"prefix": "stringmapun",
+		"body": [
+			"var ${1:map}: std.StringHashMapUnmanaged(${2:ValueType}) = .empty;",
+			"defer ${1:map}.deinit(${3:gpa});",
+			"$0"
+		],
+		"description": "Create an unmanaged StringHashMap; pass the allocator to allocation methods"
+	},
+	"Zig: Unmanaged String HashMap Put": {
+		"prefix": "mapputun",
+		"body": ["try ${1:map}.put(${2:gpa}, ${3:key}, ${4:value});$0"],
+		"description": "Insert into an unmanaged StringHashMap with an explicit allocator"
+	},
+	"Zig: Safe Allocator": {
+		"prefix": "safealloc",
+		"body": [
+			"var safe_allocator: std.heap.SafeAllocator = .init(${1:std.heap.page_allocator}, .{});",
+			"const allocator = safe_allocator.allocator();",
+			"$0"
+		],
+		"description": "Wrap a backing allocator with Zig master SafeAllocator"
+	},
+	"Zig: Safe Allocator Deinit": {
+		"prefix": "safedeinit",
+		"body": ["const leak_count = safe_allocator.deinit();$0"],
+		"description": "Deinitialize SafeAllocator; inspect returned leak count"
+	},
+	"Zig: Arena Allocator Scope": {
+		"prefix": "arenascope",
+		"body": [
+			"{",
+			"    var arena_state = std.heap.ArenaAllocator.init(${1:gpa});",
+			"    defer arena_state.deinit();",
+			"    const arena = arena_state.allocator();",
+			"    $0",
+			"}"
+		],
+		"description": "Create a local arena scope backed by an existing allocator"
+	},
+	"Zig: Allocator Duplicate": {
+		"prefix": "allocdupe",
+		"body": [
+			"const ${1:copy} = try ${2:allocator}.dupe(${3:u8}, ${4:source});$0"
+		],
+		"description": "Allocate and copy a slice using an allocator"
+	},
+	"Zig: Allocator Free Defer": {
+		"prefix": "freeowned",
+		"body": ["defer ${1:allocator}.free(${2:owned_slice});$0"],
+		"description": "Release allocator-owned slice at scope exit"
+	},
+	"Zig: Enum from Integer": {
+		"prefix": "enumfromint",
+		"body": ["@as(${1:EnumType}, @enumFromInt(${2:integer}))$0"],
+		"description": "Create an enum value from an integer; validate the value when needed"
+	},
+	"Zig: Integer from Enum": {
+		"prefix": "intfromenum",
+		"body": ["@intFromEnum(${1:enum_value})$0"],
+		"description": "Get an enum tag integer"
+	},
+	"Zig: Integer from Boolean": {
+		"prefix": "intfrombool",
+		"body": ["@intFromBool(${1:boolean_value})$0"],
+		"description": "Convert false/true to 0/1"
+	},
+	"Zig: Boolean from Integer": {
+		"prefix": "boolfromint",
+		"body": ["${1:integer} != 0$0"],
+		"description": "Convert an integer conventionally into a boolean condition"
+	},
+	"Zig: Optional Capture": {
+		"prefix": "optional",
+		"body": ["if (${1:value}) |${2:payload}| {\n    $0\n} else {\n    \n}"],
+		"description": "Handle a non-null optional value and the null case"
+	},
+	"Zig: Optional Map Default": {
+		"prefix": "optionaldefault",
+		"body": [
+			"const ${1:value} = ${2:optional_value} orelse ${3:default_value};$0"
+		],
+		"description": "Unwrap an optional or use a fallback value"
+	},
+	"Zig: Error Return Switch": {
+		"prefix": "errswitch",
+		"body": [
+			"switch (${1:err}) {\n    ${2:error.InvalidInput} => ${3:handler},\n    else => return ${1:err},\n}$0"
+		],
+		"description": "Switch over an error value and forward unhandled errors"
+	},
+	"Zig: Error Name": {
+		"prefix": "errname",
+		"body": ["@errorName(${1:err})$0"],
+		"description": "Get the textual name of an error value"
+	},
+	"Zig: Compile-Time Type Branch": {
+		"prefix": "comptimeif",
+		"body": ["if (comptime ${1:condition}) {\n    $0\n} else {\n    \n}"],
+		"description": "Select a branch at compile time"
+	},
+	"Zig: Inline For with Index": {
+		"prefix": "inlineforindex",
+		"body": [
+			"inline for (${1:items}, 0..) |${2:item}, ${3:index}| {\n    $0\n}"
+		],
+		"description": "Compile-time unrolled iteration with indices"
+	},
+	"Zig: Defer Close File": {
+		"prefix": "fileclose",
+		"body": ["defer ${1:file}.close(${2:init.io});$0"],
+		"description": "Close an opened std.Io.File using its Io context"
+	},
+	"Zig: Size and Alignment Report": {
+		"prefix": "sizereport",
+		"body": [
+			"std.debug.print(\"Type: {s}\\n\", .{@typeName(${1:Type})});",
+			"std.debug.print(\"Size: {d} bytes\\n\", .{@sizeOf(${1:Type})});",
+			"std.debug.print(\"Alignment: {d} bytes\\n\", .{@alignOf(${1:Type})});",
+			"$0"
+		],
+		"description": "Print type name, size in bytes and ABI alignment"
+	},
+	"Zig: Type Info Enum": {
+		"prefix": "typeenum",
+		"body": ["const info = @typeInfo(${1:EnumType}).@\"enum\";$0"],
+		"description": "Read enum reflection data using the current TypeInfo field representation"
+	},
+	"Zig: Enum Field Names": {
+		"prefix": "enumfields",
+		"body": [
+			"const field_names = @typeInfo(${1:EnumType}).@\"enum\".field_names;$0"
+		],
+		"description": "Access current enum reflection field_names"
+	},
+	"Zig: C Pointer Type": {
+		"prefix": "cptr",
+		"body": ["[*c]${1:T}$0"],
+		"description": "C pointer type for C interoperability"
+	},
+	"Zig: Many Item Const Pointer": {
+		"prefix": "manyconstptr",
+		"body": ["[*]const ${1:T}$0"],
+		"description": "Const many-item pointer type"
+	},
+	"Zig: Optional Pointer": {
+		"prefix": "optptr",
+		"body": ["?*${1:T}$0"],
+		"description": "Optional single-item pointer type"
+	},
+	"Zig: Sentinel Slice": {
+		"prefix": "sentslice",
+		"body": ["[:0]const ${1:u8}$0"],
+		"description": "Sentinel-terminated slice type"
+	},
+	"Zig: Address Of": {
+		"prefix": "addrof",
+		"body": ["&${1:value}$0"],
+		"description": "Take the address of a place in memory"
+	},
+	"Zig: Dereference Pointer": {
+		"prefix": "deref",
+		"body": ["${1:pointer}.*$0"],
+		"description": "Access the value referenced by a single-item pointer"
+	},
+	"Zig: Pointer to Array": {
+		"prefix": "arrayptr",
+		"body": ["*const [${1:length}]${2:T}$0"],
+		"description": "Pointer-to-array type"
+	},
+	"Zig: C Import": {
+		"prefix": "cimport",
+		"body": ["const c = @cImport({\n    @cInclude(\"${1:header.h}\");\n});$0"],
+		"description": "Import C declarations from headers; requires the C toolchain"
+	},
+	"Zig: C Include Block": {
+		"prefix": "cinclude",
+		"body": ["@cInclude(\"${1:header.h}\");$0"],
+		"description": "Include a C header inside @cImport"
+	},
+	"Zig: Print Boolean": {
+		"prefix": "pbool",
+		"body": ["std.debug.print(\"{}\\n\", .{${1:value}});$0"],
+		"description": "Print a boolean with newline"
+	},
+	"Zig: Print Uppercase Hex": {
+		"prefix": "phexup",
+		"body": ["std.debug.print(\"{X}\\n\", .{${1:value}});$0"],
+		"description": "Print uppercase hexadecimal with newline"
+	},
+	"Zig: Print Scientific Float": {
+		"prefix": "psci",
+		"body": ["std.debug.print(\"{e}\\n\", .{${1:value}});$0"],
+		"description": "Print a floating-point value in scientific notation"
+	},
+	"Zig: Print Base64": {
+		"prefix": "pbase64",
+		"body": ["std.debug.print(\"{b64}\\n\", .{${1:bytes}});$0"],
+		"description": "Print bytes as Base64 with newline"
+	},
+	"Zig: Print Byte Quantity SI": {
+		"prefix": "pbytes",
+		"body": ["std.debug.print(\"{B}\\n\", .{${1:byte_count}});$0"],
+		"description": "Print a byte quantity using SI units"
+	},
+	"Zig: Print Byte Quantity IEC": {
+		"prefix": "pbytesiec",
+		"body": ["std.debug.print(\"{Bi}\\n\", .{${1:byte_count}});$0"],
+		"description": "Print a byte quantity using IEC units"
+	},
+	"Zig: Print Duration": {
+		"prefix": "pduration",
+		"body": ["std.debug.print(\"{D}\\n\", .{${1:duration}});$0"],
+		"description": "Print a duration value"
+	},
+	"Zig: Print Text Without Newline": {
+		"prefix": "praw",
+		"body": ["std.debug.print(\"{s}\", .{${1:text}});$0"],
+		"description": "Print a text slice without appending a newline"
+	},
+	"Zig: Print Newline": {
+		"prefix": "nl",
+		"body": ["std.debug.print(\"\\n\", .{});$0"],
+		"description": "Print one newline without typing the escape sequence or empty tuple"
+	},
+	"Zig: Print Two Values in One Line": {
+		"prefix": "p2line",
+		"body": [
+			"std.debug.print(\"${1:first_label}: {any} | ${2:second_label}: {any}\\n\", .{ ${3:first_value}, ${4:second_value} });$0"
+		],
+		"description": "Print two labelled values with separators and newline"
+	},
+	"Zig: Print Three Labelled Values": {
+		"prefix": "p3line",
+		"body": [
+			"std.debug.print(\"${1:first_label}: {any} | ${2:second_label}: {any} | ${3:third_label}: {any}\\n\", .{ ${4:first_value}, ${5:second_value}, ${6:third_value} });$0"
+		],
+		"description": "Print three labelled values with separators and newline"
+	},
+	"Zig: UTF-8 View and Iterate Code Points": {
+		"prefix": "utf8view",
+		"body": [
+			"const utf8_view = try std.unicode.Utf8View.init(${1:text});",
+			"var utf8_iterator = utf8_view.iterator();",
+			"while (utf8_iterator.nextCodepoint()) |codepoint| {",
+			"    $0",
+			"}"
+		],
+		"description": "Validate UTF-8 and iterate Unicode code points with the current Utf8View API"
+	},
+	"Zig: Iterate UTF-8 Code Point Slices": {
+		"prefix": "utf8viewslice",
+		"body": [
+			"const utf8_view = try std.unicode.Utf8View.init(${1:text});",
+			"var utf8_iterator = utf8_view.iterator();",
+			"while (utf8_iterator.nextCodepointSlice()) |codepoint_bytes| {",
+			"    $0",
+			"}"
+		],
+		"description": "Iterate UTF-8 code points while retaining each original byte slice"
+	},
+	"Zig: UTF-8 View at Compile Time": {
+		"prefix": "utf8viewct",
+		"body": [
+			"const utf8_view = std.unicode.Utf8View.initComptime(${1:text});$0"
+		],
+		"description": "Validate a compile-time-known UTF-8 string and create a Utf8View"
+	}
+}
